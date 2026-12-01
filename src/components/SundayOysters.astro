@@ -1,0 +1,25 @@
+---
+import { oysterSundays } from '../data/events';
+import { site } from '../data/site';
+import { upcomingOysterDates, oysterDateLabel } from '../lib/events';
+const dates = upcomingOysterDates();
+---
+<article class="sunday-oysters" id="dimanche-huitres" aria-labelledby="oysters-title" data-oyster-promotion hidden={!dates.length}>
+  <figure class="sunday-oysters__visual">
+    <a href={oysterSundays.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Voir le reel Huîtres Party sur Instagram">
+      <img src={oysterSundays.imageUrl} alt="Visuel Instagram Huîtres Party : une invitation dans une enveloppe, sur un fond de reflets d’eau" width="360" height="640" loading="lazy" />
+    </a>
+    <figcaption>L’annonce du premier rendez-vous. Et depuis, on remet ça chaque dimanche !</figcaption>
+  </figure>
+  <div class="sunday-oysters__copy">
+    <p class="eyebrow">Notre rendez-vous du dimanche</p>
+    <h3 id="oysters-title">Le dimanche,<br /><em>c’est huîtres !</em></h3>
+    <p class="sunday-oysters__schedule">Tous les dimanches, dès 11 h<br /><span>Le matin & le midi · Jusqu’à fin décembre</span></p>
+    <p>On se retrouve au Platane autour des huîtres, pour prendre le temps et partager un bon moment. Un rendez-vous à retrouver chaque dimanche jusqu’à la fin de l’année.</p>
+    <p class="sunday-oysters__dates"><span>Les prochains dimanches</span><strong data-oyster-dates>{oysterDateLabel(dates)}</strong></p>
+    <div class="button-row">
+      <a class="button button--primary" href={`tel:${site.phoneRaw}`}>Réserver par téléphone</a>
+      <a class="text-link" href={oysterSundays.instagramUrl} target="_blank" rel="noopener noreferrer">Voir le reel sur Instagram</a>
+    </div>
+  </div>
+</article>

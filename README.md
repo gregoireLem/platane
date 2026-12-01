@@ -9,6 +9,19 @@ npm install
 npm run dev
 ```
 
+## Direction artistique et contenu de l’accueil
+
+La refonte du 1er décembre 2026 reprend la palette crème, brun, olive et ocre du [compte Instagram Au Platane](https://www.instagram.com/auplatane_ardeche/), ses typographies à empattements, ses affiches et ses photos du lieu et de la cuisine.
+
+- Les photos sélectionnées sur le compte sont dans `public/images/instagram/`. Les versions WebP des photos déjà présentes dans le projet sont dans `public/images/optimized/`. Les originaux sont conservés.
+- La sélection permanente de la galerie se trouve dans `src/pages/index.astro`. Une galerie publiée depuis l’administration la remplace ; les photos restent agrandissables au clavier comme à la souris.
+- L’agenda utilise les événements de l’administration et les annonces de secours dans `src/data/events.ts`. Le [tournoi d’échecs du 13 décembre 2026](https://www.instagram.com/auplatane_ardeche/p/DgXLEYhIiXC/) est issu de l’annonce Instagram. Une version administrée portant le même titre et la même date est prioritaire, y compris si elle est dépubliée. Retirer également l’annonce de secours si l’événement est annulé ou déplacé.
+- Seuls les événements publiés, du jour ou à venir, apparaissent, dans l’ordre des dates (six au maximum). Le changement de jour suit le fuseau de Paris ; un onglet ouvert réévalue les dates chaque minute.
+- Le rendez-vous huîtres du dimanche possède un bloc dédié avant les événements, avec le visuel du [reel d’annonce](https://www.instagram.com/auplatane_ardeche/reel/DgH0x4yR_7k/) et un accès dès l’accueil. Les dimanches de décembre 2026 sont définis dans `oysterSundays` (`src/data/events.ts`) ; les dates passées sont retirées et le bloc disparaît après le dernier dimanche. La récurrence jusqu’à fin décembre a été confirmée par le propriétaire ; le visuel original conserve la date du lancement du 29 novembre.
+- Les styles publics sont dans `src/styles/public.css`, et la navigation et le pied de page dans `src/styles/shell.css`. L’administration conserve `src/styles/global.css`.
+
+La carte fournie le 1er décembre 2026 est enregistrée dans l’administration et dans `src/data/menu.ts` pour l’affichage initial et le secours. Elle comporte trois entrées, trois plats et trois desserts ; le « Dessert du moment » n’a pas de prix renseigné. Les réservations se font par téléphone et le formulaire de contact prépare un email dans la messagerie du visiteur.
+
 ## Modifier la carte
 
 Le site peut fonctionner de 2 façons.

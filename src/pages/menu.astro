@@ -1,9 +1,7 @@
 ---
 import ContentRuntime from '../components/ContentRuntime.astro';
-import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { weeklyMenu } from '../data/menu';
-import { menuSourceLabel } from '../data/menu-source';
 import { site } from '../data/site';
 
 const normalizeMenuLabel = (value: string) =>
@@ -67,127 +65,28 @@ const sweetsSection = weeklyMenu.sections.find((section) => isSweetsSection(sect
 const ardoiseSections = weeklyMenu.sections.filter((section) => !isSweetsSection(section.title));
 ---
 
-<BaseLayout
-  title="La carte"
-  description="La carte à l’ardoise d’Au Platane, courte, locale et amenée à changer régulièrement."
->
-  <section class="section menu-page">
-    <div class="menu-page__intro" data-reveal>
-      <p class="eyebrow">La carte</p>
-      <div class="menu-page__brand-chip">
-        <img src="/brand/logo-alt-black.jpg" alt="" />
-        <span>Bar . Restaurant . Salon de thé</span>
-      </div>
-      <h1 data-menu-title>{weeklyMenu.title}</h1>
-      <p class="lead" data-menu-intro>{weeklyMenu.intro}</p>
-    </div>
-
-    <div class="menu-page__meta" data-reveal>
-      <span data-menu-period>{weeklyMenu.period}</span>
-      <strong data-menu-updated-at>Mis à jour le {weeklyMenu.updatedAt}</strong>
-      <p data-menu-source-badge>{menuSourceLabel}</p>
-      <a class="menu-scroll-cue" href="#menu-ardoise" aria-label="Voir la carte">
-        <Icon name="arrow-right" />
-      </a>
-    </div>
+<BaseLayout title="La carte" description="Une cuisine de saison, des produits locaux et une ardoise qui vit au rythme du marché. Au Platane, Montréal en Ardèche.">
+  <section class="menu-page wrap">
+    <div><p class="eyebrow">À table, au Platane</p><h1 data-menu-title>{weeklyMenu.title}</h1><p class="lead" data-menu-intro>{weeklyMenu.intro}</p><div class="menu-page__meta"><span data-menu-period>{weeklyMenu.period}</span><span data-menu-updated-at>Mis à jour le {weeklyMenu.updatedAt}</span></div></div>
+    <figure class="menu-page__image"><img src="/images/instagram/croustillant.webp" alt="Une assiette de saison du Platane" width="361" height="640" /><figcaption>Du marché à l’assiette.</figcaption></figure>
   </section>
-
   <section class="section" id="menu-ardoise">
     <div class="menu-sheet">
-      <div class="menu-sheet__ardoise">
-        <div>
-          <p class="eyebrow">L’ardoise du moment</p>
-          <h2>Une carte courte, vivante et pensée au rythme du lieu.</h2>
-        </div>
-        <div class="menu-ardoise-heading__chips">
-          <a href="#ardoise-du-moment">L’ardoise du moment</a>
-          {sweetsSection && <a href="#douceurs-apres-midi">Les douceurs de l’après-midi</a>}
-          <a href={`tel:${site.phoneRaw}`}>Appeler</a>
-        </div>
-      </div>
-
       <div class="menu-sheet__body">
-        <nav class="menu-section-nav" aria-label="Navigation de la carte">
-          <p class="menu-section-nav__title">Repères</p>
-          <div class="menu-section-nav__links" data-menu-section-nav>
-            <a href="#ardoise-du-moment">L’ardoise</a>
-            {sweetsSection && <a href="#douceurs-apres-midi">Douceurs</a>}
-            {ardoiseSections.map((section) => (
-              <a href={`#${menuSectionId(section.title)}`}>{section.title}</a>
-            ))}
-          </div>
-        </nav>
-
+        <nav class="menu-section-nav" aria-label="Navigation de la carte"><p class="menu-section-nav__title">Au menu</p><div class="menu-section-nav__links" data-menu-section-nav><a href="#ardoise-du-moment">L’ardoise</a>{ardoiseSections.map(section => <a href={`#${menuSectionId(section.title)}`}>{section.title}</a>)}{sweetsSection && <a href="#douceurs-apres-midi">Les douceurs</a>}</div></nav>
         <div class="menu-sheet__content">
+          <div class="menu-sheet__intro" id="ardoise-du-moment"><p class="eyebrow">La saison donne le ton</p><h2>Une ardoise au fil des envies.</h2><ul class="menu-sheet__intro-copy" data-menu-notes>{weeklyMenu.notes.map(note => <li>{note}</li>)}</ul></div>
+          <div class="menu-columns" data-menu-sections>{ardoiseSections.map(section => <article class="menu-group" id={menuSectionId(section.title)}><h2 class="menu-group__title">{section.title}</h2><ul class="menu-list">{section.items.map(item => <li class="menu-list__item"><div class="menu-list__head"><h3 class="menu-list__name">{item.name}</h3>{shouldShowPrice(itemPrice(item)) && <span class="menu-list__price">{itemPrice(item)}</span>}</div>{item.description && <p class="menu-list__description">{item.description}</p>}</li>)}</ul></article>)}</div>
           <section class="afternoon-sweets-card" id="douceurs-apres-midi" data-afternoon-sweets hidden={!sweetsSection}>
-            <div class="afternoon-sweets-card__heading">
-              <p class="eyebrow">Les douceurs de l’après-midi</p>
-              <h2>Gâteaux, glaces et pauses sucrées.</h2>
-            </div>
-            <ul class="afternoon-sweets-card__list" data-afternoon-sweets-list>
-              {sweetsSection?.items.map((item) => (
-                <li>
-                  <div class="afternoon-sweets-card__item-head">
-                    <strong>{item.name}</strong>
-                    {shouldShowPrice(itemPrice(item)) && <span class="afternoon-sweets-card__price">{itemPrice(item)}</span>}
-                  </div>
-                  {item.description && <span>{item.description}</span>}
-                </li>
-              ))}
-            </ul>
-            <p class="afternoon-sweets-card__note">*fabrication artisanale par "Sylvie, Biscuits & cie"</p>
+            <p class="eyebrow">L’heure de la pause</p><h2>Une petite douceur ?</h2>
+            <ul class="afternoon-sweets-card__list" data-afternoon-sweets-list>{sweetsSection?.items.map(item => <li><div class="afternoon-sweets-card__item-head"><strong>{item.name}</strong>{shouldShowPrice(itemPrice(item)) && <span class="afternoon-sweets-card__price">{itemPrice(item)}</span>}</div>{item.description && <span>{item.description}</span>}</li>)}</ul>
+            <p class="afternoon-sweets-card__note">Biscuits artisanaux de « Sylvie, Biscuits & cie ».</p>
           </section>
-
-          <div class="menu-sheet__intro" id="ardoise-du-moment">
-            <div>
-              <p class="eyebrow">L’ardoise du moment</p>
-              <h2>Une ardoise qui change régulièrement.</h2>
-            </div>
-            <ul class="menu-sheet__intro-copy" data-menu-notes>
-                {weeklyMenu.notes.map((note) => (
-                  <li>{note}</li>
-                ))}
-            </ul>
-          </div>
-
-          <div class="menu-columns" data-menu-sections>
-            {ardoiseSections.map((section) => (
-              <article class="menu-group" id={menuSectionId(section.title)}>
-                <h2 class="menu-group__title">{section.title}</h2>
-                <ul class="menu-list">
-                  {section.items.map((item) => (
-                    <li class="menu-list__item">
-                      <div class="menu-list__head">
-                        <h3 class="menu-list__name">{item.name}</h3>
-                        {shouldShowPrice(itemPrice(item)) && (
-                          <span class="menu-list__price">{itemPrice(item)}</span>
-                        )}
-                      </div>
-                      {item.description && <p class="menu-list__description">{item.description}</p>}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
         </div>
       </div>
-
-      <div class="menu-sheet__signature">
-        <div class="menu-sheet__signature-note">
-          <p class="eyebrow">Au Platane</p>
-        </div>
-        <img src="/brand/logo-horizontal-black.jpg" alt="Au Platane" />
-      </div>
+      <div class="menu-sheet__signature"><img src="/brand/wordmark.webp" alt="Au Platane" width="540" height="236" loading="lazy" /></div>
     </div>
   </section>
-
-  <section class="section menu-page__footer">
-    <div class="button-row" data-reveal>
-      <a class="button button--primary" href={`tel:${site.phoneRaw}`}>Appeler le {site.phoneDisplay}</a>
-      <a class="button button--secondary" href="/">Retour à l’accueil</a>
-    </div>
-  </section>
-
+  <section class="section menu-page__footer"><div class="button-row"><a class="button button--primary" href={`tel:${site.phoneRaw}`}>Réserver au {site.phoneDisplay}</a><a class="button button--outline" href="/">Retrouver le bistrot</a></div></section>
   <ContentRuntime />
 </BaseLayout>

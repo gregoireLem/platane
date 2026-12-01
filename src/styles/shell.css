@@ -1,0 +1,59 @@
+/* Shared navigation and footer, including the administration route. */
+.masthead, .bistro-footer { font-family: 'Manrope', sans-serif; color: #59260f; }
+.masthead *, .bistro-footer *, .skip-link { box-sizing: border-box; }
+.masthead a, .bistro-footer a { color: inherit; text-decoration: none; }
+.masthead .icon, .bistro-footer .icon { width: 18px; height: 18px; flex-shrink: 0; }
+.masthead { position: sticky; top: 0; z-index: 30; background: #ffefd2; border-bottom: 1px solid #59260f26; }
+.masthead__inner { width: min(1280px, calc(100% - 64px)); margin: auto; min-height: 92px; display: flex; align-items: center; gap: 32px; }
+.masthead__brand { width: 156px; flex-shrink: 0; }
+.masthead__brand img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.main-nav { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 35px); margin-left: auto; }
+.main-nav a { font-size: .875rem; padding: 14px 0; font-weight: 600; white-space: nowrap; }
+.main-nav a:hover, .main-nav a[aria-current] { text-decoration: underline; text-underline-offset: 7px; }
+.masthead__reserve { display: inline-flex; gap: 10px; align-items: center; background: #59260f; color: #ffefd2 !important; padding: 12px 19px; font-size: .875rem; border-radius: 4px; font-weight: 600; min-height: 44px; }
+.masthead__reserve:hover { background: #665325; }
+.nav-toggle { display: none; border: 0; background: transparent; color: inherit; font: inherit; }
+.skip-link { position: fixed; top: 8px; left: 16px; z-index: 100; padding: 12px 20px; background: #59260f; color: #ffefd2; transform: translateY(-180%); }
+.skip-link:focus { transform: none; }
+.bistro-footer { background: #ffefd2; border-top: 1px solid #59260f30; }
+.bistro-footer__inner { width: min(1280px, calc(100% - 64px)); margin: auto; padding: 58px 0; display: grid; grid-template-columns: 130px 1fr auto; gap: 64px; align-items: center; }
+.bistro-footer__brand img { width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
+.bistro-footer__invitation p { margin: 0 0 16px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.7rem, 3vw, 2.8rem); line-height: 1.15; }
+.bistro-footer__invitation span { font-size: .875rem; }
+.bistro-footer__links { display: grid; gap: 10px; }
+.bistro-footer__links a { display: flex; gap: 12px; align-items: center; min-height: 36px; font-size: .875rem; }
+.bistro-footer__links a:hover, .bistro-footer__bottom a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.bistro-footer__bottom { width: min(1280px, calc(100% - 64px)); margin: auto; border-top: 1px solid #59260f26; padding: 20px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: .75rem; }
+@media (max-width: 1050px) {
+  .masthead__inner { width: calc(100% - 40px); gap: 20px; }
+  .masthead__brand { width: 128px; }
+  .main-nav { gap: 18px; }
+  .main-nav a { font-size: .8125rem; }
+}
+@media (max-width: 850px) {
+  .masthead__inner { min-height: 76px; flex-wrap: wrap; gap: 0 18px; padding: 10px 0; }
+  .masthead__brand { width: 116px; margin-right: auto; }
+  .masthead__reserve { order: 2; padding: 10px 13px; }
+  .nav-toggle { display: flex; align-items: center; justify-content: center; gap: 8px; order: 3; min-height: 44px; padding: 8px 0 8px 8px; cursor: pointer; font-size: .875rem; }
+  .nav-toggle__lines { width: 17px; height: 10px; border-top: 1.5px solid; border-bottom: 1.5px solid; }
+  .main-nav { order: 4; flex: 0 0 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; padding: 12px 0 4px; }
+  .main-nav a { font-size: .9375rem; min-height: 44px; }
+  .masthead.nav-ready:not(.is-open) .main-nav { display: none; }
+  .bistro-footer__inner { grid-template-columns: 100px 1fr; gap: 32px; }
+  .bistro-footer__links { grid-column: 2; }
+}
+@media (max-width: 480px) {
+  .masthead__inner, .bistro-footer__inner, .bistro-footer__bottom { width: calc(100% - 32px); }
+  .masthead__inner { gap: 0 10px; }
+  .masthead__brand { width: 105px; }
+  .masthead__reserve { gap: 6px; padding: 9px 10px; }
+  .masthead__reserve .icon { width: 15px; }
+  .bistro-footer__inner { grid-template-columns: 74px 1fr; gap: 24px; padding: 40px 0; }
+  .bistro-footer__links { grid-column: 1 / -1; }
+}
+@media (max-width: 360px) {
+  .masthead__inner { gap: 0 8px; }
+  .masthead__brand { width: 90px; }
+  .masthead__reserve { font-size: .8125rem; padding-inline: 8px; }
+  .nav-toggle { font-size: .8125rem; gap: 6px; }
+}

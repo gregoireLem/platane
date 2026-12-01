@@ -1,236 +1,138 @@
 ---
 import ContactForm from '../components/ContactForm.astro';
 import ContentRuntime from '../components/ContentRuntime.astro';
+import GalleryLightbox from '../components/GalleryLightbox.astro';
+import SundayOysters from '../components/SundayOysters.astro';
 import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { renderEventCards, upcomingEvents, upcomingOysterDates } from '../lib/events';
 import { site } from '../data/site';
+
+const photos = [
+  { src: '/images/instagram/salle-vue.webp', title: 'La lumière du lieu', alt: 'La salle du Platane ouverte sur la terrasse et le paysage ardéchois' },
+  { src: '/images/instagram/croustillant.webp', title: 'Dans l’assiette', alt: 'Croustillant de porc et légumes de saison dans une assiette bleue' },
+  { src: '/images/optimized/elisa-flo-640.webp', full: '/images/optimized/elisa-flo-1280.webp', title: 'Elisa & Flo', alt: 'Elisa et Flo souriants sur la terrasse du Platane' },
+  { src: '/images/instagram/crepes.webp', title: 'L’heure du goûter', alt: 'Elisa prépare des crêpes au comptoir du Platane' },
+  { src: '/images/optimized/terrasse-640.webp', full: '/images/optimized/terrasse-1280.webp', title: 'Les soirées sous le platane', alt: 'Le platane et ses guirlandes à la tombée du jour' },
+  { src: '/images/instagram/en-cuisine.webp', title: 'La carte prend vie', alt: 'Les gestes en cuisine pour préparer la nouvelle carte' }
+];
 ---
-
-<BaseLayout title="Lieu de vie" description={site.description}>
-  <section class="home-hero section">
-    <div class="home-hero__copy" data-reveal>
-      <h1>Un lieu de vie et de partage autour d’une cuisine locale et de saison.</h1>
-      <p class="lead">Un lieu simple et vivant, entre restaurant, bar, salon de thé et petite épicerie de village.</p>
-
+<BaseLayout title="Bistrot de village à Montréal en Ardèche" description={site.description}>
+  <section class="welcome wrap" aria-labelledby="welcome-title">
+    <div class="welcome__copy">
+      <p class="eyebrow">Montréal · Ardèche</p>
+      <h1 id="welcome-title">On est bien,<br /><em>au Platane.</em></h1>
+      <p class="welcome__intro">Une cuisine de saison, un verre entre amis, un moment sous les arbres. Bienvenue dans notre bistrot de village.</p>
       <div class="button-row">
-        <a class="button button--primary" href="#reservation">
-          Réserver une table
-          <Icon name="calendar" />
-        </a>
-        <a class="button button--secondary" href="/menu">
-          Découvrir la carte
-          <Icon name="arrow-right" />
-        </a>
+        <a class="button button--primary" href="/menu">À la carte</a>
+        <a class="button button--outline" href="#evenements">Les prochains rendez-vous</a>
       </div>
-      <div class="home-hero__tags">
-        <span>Restaurant</span>
-        <span>Bar</span>
-        <span>Salon de thé</span>
-        <span>Terrasse</span>
-        <span>Epicerie fine locale</span>
-        <span>Glaces</span>
+      <a class="welcome__sunday text-link" href="#dimanche-huitres" data-oyster-promotion hidden={!upcomingOysterDates().length}>Le dimanche : huîtres dès 11 h</a>
+      <p class="welcome__signature">On vous accueille ? <span>Elisa & Flo</span></p>
+    </div>
+    <div class="welcome__photos">
+      <figure class="welcome__main-photo">
+        <img src="/images/optimized/terrasse-1280.webp" srcset="/images/optimized/terrasse-640.webp 640w, /images/optimized/terrasse-1280.webp 1280w" sizes="(max-width: 760px) 90vw, 48vw" width="1280" height="1707" alt="La terrasse du Platane au coucher du soleil, sous les guirlandes" fetchpriority="high" />
+        <figcaption>Sous le platane, on prend le temps.</figcaption>
+      </figure>
+      <figure class="welcome__little-photo">
+        <img src="/images/instagram/croustillant.webp" alt="Une assiette de saison du Platane" width="361" height="640" />
+        <figcaption>Du marché à l’assiette</figcaption>
+      </figure>
+      <span class="welcome__stamp">Cuisine de saison<br /><span aria-hidden="true">✳</span><br />Produits du coin</span>
+    </div>
+  </section>
+
+  <div class="bistro-ribbon" aria-label="Restaurant, bar, salon de thé, épicerie locale">
+    <span>Restaurant</span><span aria-hidden="true">✳</span><span>Bar</span><span aria-hidden="true">✳</span><span>Salon de thé</span><span aria-hidden="true">✳</span><span>Épicerie locale</span>
+  </div>
+
+  <section class="agenda" id="evenements" aria-labelledby="agenda-title" data-live-events>
+    <div class="wrap">
+      <div class="section-heading section-heading--row">
+        <div><p class="eyebrow">L’agenda du bistrot</p><h2 id="agenda-title">Les bonnes raisons<br /><em>de se retrouver.</em></h2></div>
+        <p>Un concert, un jeu, une soirée entre voisins…<br />Ici, il se passe toujours quelque chose.</p>
+      </div>
+      <SundayOysters />
+      <div class="agenda__layout">
+        <div class="event-list" data-event-list set:html={renderEventCards(upcomingEvents([]))}></div>
+        <aside class="agenda__note">
+          <span class="agenda__spark" aria-hidden="true">✳</span>
+          <p class="eyebrow">La vie au Platane</p>
+          <h3>On vient pour un verre. <br /><em>On reste pour le moment.</em></h3>
+          <p>Concerts, quiz, karaokés, après-midis gourmands… La programmation suit les envies et les saisons.</p>
+          <a class="text-link" href={site.instagramUrl} target="_blank" rel="noopener noreferrer"><Icon name="instagram" />Les nouvelles sur Instagram</a>
+        </aside>
       </div>
     </div>
+  </section>
 
-    <figure class="home-hero__media" data-reveal>
-      <img
-        src="/images/terrasse-automne.jpg"
-        alt="Terrasse animée sous le platane à la tombée du jour"
-        loading="eager"
-      />
-      <figcaption class="home-hero__caption">
-        <strong>Terrasse sous le platane</strong>
-        <span>Des moments chaleureux à partager cet automne.</span>
-      </figcaption>
+  <section class="wrap live-suggestions-section" data-live-suggestions hidden></section>
+
+  <section class="cuisine wrap section-space" aria-labelledby="cuisine-title">
+    <div class="cuisine__photos">
+      <figure><img src="/images/instagram/plat-du-jour.webp" alt="Un plat mijoté du Platane, sa purée et ses légumes" width="361" height="640" loading="lazy" /><figcaption>Le goût des bonnes choses.</figcaption></figure>
+      <figure><img src="/images/instagram/en-cuisine.webp" alt="Une main écrit Nouvelle carte sur le plan de travail en cuisine" width="360" height="640" loading="lazy" /><figcaption>Et le plaisir de les préparer.</figcaption></figure>
+    </div>
+    <div class="cuisine__copy">
+      <p class="eyebrow">La cuisine du Platane</p>
+      <h2 id="cuisine-title">De saison.<br />Du coin.<br /><em>Avec envie.</em></h2>
+      <p>Une ardoise qui change, des produits locaux et une cuisine faite sur place. On aime les assiettes généreuses, les découvertes du marché et les repas qui se prolongent.</p>
+      <p>Et l’après-midi ? Un thé, une douceur, une glace… On prend aussi le temps de faire une pause.</p>
+      <a class="button button--primary" href="/menu">Découvrir la carte</a>
+    </div>
+  </section>
+
+  <section class="photo-section section-space" id="photos" aria-labelledby="photos-title" data-live-gallery>
+    <div class="wrap">
+      <div class="section-heading section-heading--row">
+        <div><p class="eyebrow">Quelques instants chez nous</p><h2 id="photos-title">Le Platane,<br /><em>tout simplement.</em></h2></div>
+        <a class="text-link" href={site.instagramUrl} target="_blank" rel="noopener noreferrer"><Icon name="instagram" />Retrouvez-nous sur Instagram</a>
+      </div>
+      <div class="moments-grid" data-gallery-grid>
+        {photos.map((photo) => (
+          <figure class="moment">
+            <button type="button" data-photo-button data-full-src={'full' in photo ? photo.full : photo.src} data-caption={photo.title} aria-label={`Agrandir : ${photo.title}`}>
+              <img src={photo.src} alt={photo.alt} loading="lazy" width="480" height="640" />
+              <span class="moment__zoom" aria-hidden="true">+</span>
+            </button>
+            <figcaption>{photo.title}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="our-story wrap section-space" id="le-lieu" aria-labelledby="story-title">
+    <figure class="our-story__photo">
+      <img src="/images/optimized/bienvenue-1280.webp" srcset="/images/optimized/bienvenue-640.webp 640w, /images/optimized/bienvenue-1280.webp 1280w" sizes="(max-width: 760px) 90vw, 42vw" alt="Elisa et Flo vous accueillent sous le platane à Montréal" width="1280" height="1707" loading="lazy" />
+      <figcaption>Deux sourires, un village, une belle aventure.</figcaption>
     </figure>
-  </section>
-
-  <section class="section live-suggestions-section" data-live-suggestions hidden></section>
-
-  <section class="home-story section">
-    <div class="home-story__copy" data-reveal>
-      <p class="eyebrow">Le projet</p>
-      <h2>Un lieu simple, vivant et ouvert à tous.</h2>
-      <p class="lead">
-        Restaurant, bar, salon de thé, petite épicerie… Au Platane veut faire vivre un lieu de rencontre simple et chaleureux au cœur du village.
-      </p>
-      <p>
-        Installés à Montréal, nous sommes très attachés à la vie locale, aux villages vivants et aux lieux où l’on prend encore le temps de se retrouver. Pour l’une, Montréal fait partie des souvenirs d’enfance et des racines familiales ; pour l’autre, c’est un village découvert récemment et devenu une évidence.
-      </p>
-      <p>
-        Nous imaginons un bistrot de village vivant toute l’année : une cuisine de saison, des produits du coin, un café le matin, un déjeuner entre habitués, un verre partagé en terrasse ou une soirée conviviale sous le platane.
-      </p>
-      <p>
-        Un lieu simple, sincère et ouvert à tous, pensé pour les habitants, les visiteurs et la vie du village.
-      </p>
-      <div class="button-row">
-        <a class="button button--secondary" href="/menu">Voir la carte</a>
-        <a class="button button--secondary" href="#contact">Nous contacter</a>
-      </div>
-    </div>
-
-    <figure class="home-story__portrait" data-reveal>
-      <img src="/images/elisa-flo-terrasse.jpg" alt="Elisa et Flo sur la terrasse du Platane, devant les tables dressées" loading="lazy" />
-      <figcaption>
-        <strong>Elisa & Flo</strong>
-        <span>Attachés au village et à une hospitalité simple, locale et vivante.</span>
-      </figcaption>
-    </figure>
-  </section>
-
-  <section class="section home-spaces">
-    <div class="section-heading" data-reveal>
-      <p class="eyebrow">Sur place</p>
-      <h2>Ce que l’on trouve au Platane.</h2>
-    </div>
-
-    <div class="space-grid space-grid--compact">
-      {site.spaces.map((space) => (
-        <article class="space-card" data-reveal>
-          <span class="space-card__icon">
-            <Icon name={space.icon} />
-          </span>
-          <h3>{space.title}</h3>
-          <p>{space.description}</p>
-        </article>
-      ))}
+    <div class="our-story__copy">
+      <p class="eyebrow">Enchantés, nous c’est Elisa & Flo</p>
+      <h2 id="story-title">Un lieu de vie.<br /><em>Et de partage.</em></h2>
+      <p>Au Platane, c’est notre envie de faire vivre le bistrot de Montréal toute l’année. Un endroit où l’on vient déjeuner, boire un café, retrouver les voisins ou profiter de la vue.</p>
+      <p>Nous sommes attachés au village, à ses producteurs et à ces moments simples qui font du bien. Alors on a imaginé un lieu ouvert à tous, du café du matin au dernier verre en terrasse.</p>
+      <div class="our-story__grocery"><Icon name="leaf" /><p><strong>Un peu d’Ardèche à emporter</strong><br />Bières, tisanes, biscuits, miel… Notre coin épicerie met les producteurs locaux à l’honneur.</p></div>
+      <a class="text-link" href="#contact">Venez nous rencontrer</a>
     </div>
   </section>
 
-  <section class="section home-events" id="evenements" data-live-events>
-    <div class="section-heading home-events__heading">
-      <p class="eyebrow">Évènements</p>
-      <h2>La programmation au Platane.</h2>
-      <p class="lead">
-        Concerts, représentations, théâtre, expositions ou rendez-vous simples : Au Platane veut aussi faire vivre le village par ses moments partagés.
-      </p>
-    </div>
-
-    <div class="pill-list" data-reveal>
-      {site.eventHighlights.map((item) => (
-        <li>{item}</li>
-      ))}
+  <section class="reservation" id="reservation" aria-labelledby="reservation-title">
+    <div class="wrap reservation__inner">
+      <div><p class="eyebrow">On se voit bientôt ?</p><h2 id="reservation-title">On vous garde<br /><em>une table ?</em></h2></div>
+      <div class="reservation__action"><p>Un petit coup de fil et on s’occupe de vous.<br />Les réservations se font par téléphone uniquement.</p><a class="reservation__phone" href={`tel:${site.phoneRaw}`}><Icon name="phone" />{site.phoneDisplay}</a><span>Pour un déjeuner, un dîner ou une grande tablée.</span></div>
     </div>
   </section>
 
-  <section class="section live-gallery-section" data-live-gallery hidden></section>
-
-  <section class="section reservation-section" id="reservation">
-    <div class="reservation-panel" data-reveal>
-      <div class="reservation-panel__copy">
-        <p class="eyebrow">Réservation</p>
-        <h2>Réserver une table simplement.</h2>
-        <p>
-          Les réservations se font uniquement par téléphone. Appelez-nous pour réserver
-          votre table, pour un groupe ou pour une demande particulière.
-        </p>
-        <div class="hours-card">
-          <strong>Horaires d’ouverture</strong>
-          <ul class="hours-list">
-            {site.openingHours.map((item) => (
-              <li>
-                <span>{item.day}</span>
-                <strong>{item.hours}{'note' in item && <small class="hours-note">{item.note}</small>}</strong>
-              </li>
-            ))}
-          </ul>
-          <p class="service-hours"><strong>Horaires de service</strong><br />{site.serviceHours}</p>
-        </div>
-      </div>
-      <div class="reservation-card">
-        <p class="eyebrow">Par téléphone uniquement</p>
-        <h3>Appelez-nous pour réserver</h3>
-        <p>
-          Contactez-nous au <a href={`tel:${site.phoneRaw}`}>{site.phoneDisplay}</a>
-          pour convenir de la date, de l’horaire et du nombre de personnes.
-        </p>
-        <div class="reservation-form__actions">
-          <a class="button button--primary" href={`tel:${site.phoneRaw}`}>
-            Appeler le restaurant
-            <Icon name="phone" />
-          </a>
-        </div>
-      </div>
+  <section class="visit wrap section-space" id="contact" aria-labelledby="visit-title">
+    <div class="section-heading"><p class="eyebrow">À bientôt au village</p><h2 id="visit-title">La porte est ouverte.</h2></div>
+    <div class="visit__grid">
+      <div class="visit__hours"><h3>Nos horaires</h3><ul class="hours-list">{site.openingHours.map(item => <li><span>{item.day}</span><div><strong>{item.hours}</strong>{'note' in item && <small>{item.note}</small>}</div></li>)}</ul><p class="service-hours"><strong>À table</strong><br />{site.serviceHours}</p></div>
+      <div class="visit__address"><h3>Au cœur de Montréal</h3><p>{site.location}</p><a class="button button--outline" href={site.mapsUrl} target="_blank" rel="noopener noreferrer"><Icon name="map-pin" />Préparer l’itinéraire</a><div class="visit__contact"><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">@auplatane_ardeche</a></div><iframe src={site.mapsEmbedUrl} title="Trouver Au Platane à Montréal en Ardèche" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
     </div>
+    <details class="contact-details"><summary>Une question, un groupe, une envie particulière ? <span>Écrivez-nous <span aria-hidden="true">+</span></span></summary><div class="contact-details__body"><div><h3>On en parle ?</h3><p>Pour une réservation, appelez-nous. Pour toute autre demande, préparez votre message ici : il s’ouvrira dans votre messagerie.</p></div><ContactForm /></div></details>
   </section>
-
-  <section class="section contact-section" id="contact">
-    <div class="section-heading" data-reveal>
-      <p class="eyebrow">Contact</p>
-      <h2>Une question ou une demande de groupe&nbsp;?</h2>
-    </div>
-
-    <div class="contact-grid">
-      <aside class="contact-card" data-reveal>
-        <p>
-          Utilisez le formulaire ou contactez-nous directement par email ou téléphone.
-        </p>
-
-        <div class="contact-list">
-          <a href={`mailto:${site.email}`}>
-            <Icon name="envelope" />
-            <span>{site.email}</span>
-          </a>
-
-          <a href={`tel:${site.phoneRaw}`}>
-            <Icon name="phone" />
-            <span>{site.phoneDisplay}</span>
-          </a>
-
-          <a class="contact-list__instagram" href={site.instagramUrl} target="_blank" rel="noreferrer">
-            <Icon name="instagram" />
-            <span>Instagram</span>
-          </a>
-
-          <div class="contact-location">
-            <div class="contact-location__line">
-              <Icon name="map-pin" />
-              <span>{site.location}</span>
-            </div>
-            <a
-              class="contact-location__map"
-              href={site.mapsUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Icon name="map-pin" />
-              <span>Voir sur Maps</span>
-            </a>
-          </div>
-
-          <div class="contact-hours">
-            <div class="contact-hours__title">
-              <Icon name="calendar" />
-              <span>Horaires</span>
-            </div>
-            <ul class="hours-list hours-list--compact">
-              {site.openingHours.map((item) => (
-                <li>
-                  <span>{item.day}</span>
-                  <strong>{item.hours}{'note' in item && <small class="hours-note">{item.note}</small>}</strong>
-                </li>
-              ))}
-            </ul>
-            <p class="service-hours"><strong>Horaires de service</strong><br />{site.serviceHours}</p>
-          </div>
-        </div>
-      </aside>
-
-      <div class="contact-form-card" data-reveal>
-        <ContactForm />
-      </div>
-    </div>
-
-    <div class="contact-map-card" data-reveal>
-      <iframe
-        src={site.mapsEmbedUrl}
-        title={`Carte de ${site.name}`}
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        allowfullscreen
-      ></iframe>
-    </div>
-  </section>
-
+  <GalleryLightbox />
   <ContentRuntime />
 </BaseLayout>

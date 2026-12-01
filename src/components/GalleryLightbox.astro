@@ -1,0 +1,25 @@
+<dialog class="photo-viewer" data-photo-viewer aria-label="Photo du Platane">
+  <button class="photo-viewer__close" type="button" data-close-photo autofocus>Fermer <span aria-hidden="true">×</span></button>
+  <img alt="" data-viewer-image />
+  <p data-viewer-caption></p>
+</dialog>
+<script>
+  document.addEventListener('click', event => {
+    const target = event.target as Element;
+    const dialog = document.querySelector<HTMLDialogElement>('[data-photo-viewer]');
+    if (!dialog) return;
+    const trigger = target.closest<HTMLButtonElement>('[data-photo-button]');
+    if (trigger) {
+      const photo = trigger.querySelector('img');
+      const image = dialog.querySelector<HTMLImageElement>('[data-viewer-image]');
+      const caption = dialog.querySelector<HTMLElement>('[data-viewer-caption]');
+      if (!photo || !image || !caption) return;
+      image.src = trigger.dataset.fullSrc || photo.currentSrc || photo.src;
+      image.alt = photo.alt;
+      caption.textContent = trigger.dataset.caption || photo.alt;
+      dialog.showModal();
+    } else if (target.closest('[data-close-photo]') || target === dialog) {
+      dialog.close();
+    }
+  });
+</script>

@@ -1,17 +1,6 @@
 import { loadRemoteMenu, type RuntimeMenu } from './menu-runtime';
-
-type BistroEvent = {
-  id: string;
-  title: string;
-  eventDate: string;
-  eventTime?: string | null;
-  summary: string;
-  details?: string | null;
-  imageUrl?: string | null;
-  ctaLabel?: string | null;
-  ctaUrl?: string | null;
-  isPublished: boolean;
-};
+import type { BistroEvent } from '../data/events';
+import { renderEventCards, upcomingEvents, upcomingOysterDates, oysterDateLabel } from './events';
 
 type GalleryPhoto = {
   id: string;
@@ -113,13 +102,6 @@ const formatPriceValue = (value: string | null | undefined) => {
   return /^\+?\d+(?:[,.]\d{1,2})?$/.test(price) ? `${price} €` : price;
 };
 
-const formatEventDate = (value: string) =>
-  new Intl.DateTimeFormat('fr-FR', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long'
-  }).format(new Date(value));
-
 const normalizeMenuLabel = (value: string) =>
   value
     .toLowerCase()
@@ -172,29 +154,6 @@ const renderMenuSectionNav = (menu: RuntimeMenu) => {
   `;
 };
 
-const isThisWeekend = (value: string) => {
-  const eventDate = new Date(value);
-  const now = new Date();
-  const day = now.getDay();
-  const friday = new Date(now);
-  friday.setDate(now.getDate() + ((5 - day + 7) % 7));
-  friday.setHours(0, 0, 0, 0);
-  const sunday = new Date(friday);
-  sunday.setDate(friday.getDate() + 2);
-  sunday.setHours(23, 59, 59, 999);
-
-  return eventDate >= friday && eventDate <= sunday;
-};
-
-const eventExcerpt = (value: string) => {
-  const text = String(value ?? '').trim();
-  if (text.length <= 180) return text;
-
-  const firstSentences = text.match(/[^.!?]+[.!?]+/g)?.slice(0, 2).join(' ').trim();
-  const excerpt = firstSentences && firstSentences.length <= 220 ? firstSentences : text.slice(0, 180).trim();
-  return `${excerpt.replace(/[.\s]+$/, '')}...`;
-};
-
 const renderSuggestions = (suggestions: EditorialContent['suggestions']) => {
   const node = document.querySelector<HTMLElement>('[data-live-suggestions]');
   if (!node) return;
@@ -215,7 +174,7 @@ const renderSuggestions = (suggestions: EditorialContent['suggestions']) => {
     <div class="section-heading">
       <p class="eyebrow">Aujourd'hui au comptoir</p>
       <h2>Les suggestions du moment.</h2>
-      ${suggestions.updatedAt ? `<p class="lead">Mis à jour le ${suggestions.updatedAt}</p>` : ''}
+      ${suggestions.updatedAt ? `<p class="lead">Mis à jour le ${escapeHtml(suggestions.updatedAt)}</p>` : ''}
     </div>
     <div class="live-suggestion-grid">
       ${items
@@ -232,107 +191,40 @@ const renderSuggestions = (suggestions: EditorialContent['suggestions']) => {
   `;
 };
 
+let currentEvents: BistroEvent[] = [];
+
 const renderEvents = (events: BistroEvent[]) => {
-  const node = document.querySelector<HTMLElement>('[data-live-events]');
+  currentEvents = events;
+  const oysterDates = upcomingOysterDates();
+  document.querySelectorAll<HTMLElement>('[data-oyster-promotion]').forEach(node => { node.hidden = !oysterDates.length; });
+  if (oysterDates.length) setText('[data-oyster-dates]', oysterDateLabel(oysterDates));
+  const node = document.querySelector<HTMLElement>('[data-event-list]');
   if (!node) return;
-
-  if (!events.length) return;
-
-  node.innerHTML = `
-    <div class="section-heading home-events__heading is-visible">
-      <p class="eyebrow">Évènements</p>
-      <h2>La programmation au Platane.</h2>
-      <p class="lead">Concerts, rencontres, soirées et rendez-vous du village.</p>
-    </div>
-    <div class="live-event-grid">
-      ${events
-        .slice(0, 3)
-        .map((event, index) => {
-          const fullSummary = event.summary.trim();
-          const excerpt = eventExcerpt(fullSummary);
-          const canExpand = excerpt !== fullSummary;
-
-          return `
-            <article class="live-event-card" data-event-card>
-              ${
-                event.imageUrl
-                  ? `<img src="${escapeUrl(event.imageUrl)}" alt="${escapeHtml(event.title)}" loading="lazy" />`
-                  : ''
-              }
-              <div>
-                ${isThisWeekend(event.eventDate) ? '<span class="live-event-card__badge">Ce week-end</span>' : ''}
-                <time>${escapeHtml(formatEventDate(event.eventDate))}${event.eventTime ? ` · ${escapeHtml(event.eventTime)}` : ''}</time>
-                <h3>${escapeHtml(event.title)}</h3>
-                <p class="live-event-card__summary" id="event-summary-${index}" data-event-summary data-excerpt="${escapeHtml(excerpt)}" data-full="${escapeHtml(fullSummary)}">${escapeHtml(excerpt)}</p>
-                ${
-                  canExpand
-                    ? `<button class="live-event-card__toggle" type="button" aria-expanded="false" aria-controls="event-summary-${index}" data-event-toggle>Lire la suite</button>`
-                    : ''
-                }
-                ${
-                  event.ctaUrl && event.ctaLabel
-                    ? `<a class="button button--secondary" href="${escapeUrl(event.ctaUrl)}">${escapeHtml(event.ctaLabel)}</a>`
-                    : ''
-                }
-              </div>
-            </article>
-          `;
-        })
-        .join('')}
-    </div>
-  `;
+  const html = renderEventCards(upcomingEvents(events));
+  if (node.innerHTML !== html) node.innerHTML = html;
 };
 
-const bindEventToggles = () => {
-  document.querySelectorAll<HTMLButtonElement>('[data-event-toggle]').forEach((button) => {
-    if (button.dataset.bound === 'true') return;
-    button.dataset.bound = 'true';
-    button.addEventListener('click', () => {
-      const card = button.closest<HTMLElement>('[data-event-card]');
-      const summary = card?.querySelector<HTMLElement>('[data-event-summary]');
-      if (!card || !summary) return;
-
-      const isExpanded = button.getAttribute('aria-expanded') === 'true';
-      button.setAttribute('aria-expanded', String(!isExpanded));
-      card.dataset.expanded = String(!isExpanded);
-      summary.textContent = isExpanded ? summary.dataset.excerpt ?? '' : summary.dataset.full ?? '';
-      button.textContent = isExpanded ? 'Lire la suite' : 'Réduire';
-    });
-  });
-};
+// Keep a long-open tab current when a date expires in the restaurant's timezone.
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) renderEvents(currentEvents);
+});
+window.setInterval(() => renderEvents(currentEvents), 60_000);
 
 const renderGallery = (gallery: GalleryPhoto[]) => {
-  const node = document.querySelector<HTMLElement>('[data-live-gallery]');
+  const node = document.querySelector<HTMLElement>('[data-gallery-grid]');
   if (!node) return;
-
-  if (!gallery.length) {
-    node.hidden = true;
-    return;
-  }
-
-  node.hidden = false;
-  node.innerHTML = `
-    <div class="section-heading" data-reveal>
-      <p class="eyebrow">Galerie</p>
-      <h2>Un aperçu vivant du bistrot.</h2>
-    </div>
-    <div class="live-gallery-grid">
-      ${gallery
-        .slice(0, 8)
-        .map(
-          (photo) => `
-            <figure class="live-gallery-photo">
-              <img src="${escapeUrl(photo.imageUrl)}" alt="${escapeHtml(photo.alt || photo.title)}" loading="lazy" />
-              <figcaption>
-                <strong>${escapeHtml(photo.title)}</strong>
-                <span>${escapeHtml(photo.category)}</span>
-              </figcaption>
-            </figure>
-          `
-        )
-        .join('')}
-    </div>
-  `;
+  const photos = gallery.filter(photo => photo.isPublished && escapeUrl(photo.imageUrl)).sort((a, b) => a.sortOrder - b.sortOrder).slice(0, 9);
+  // The permanent photo selection remains visible when the admin gallery is empty.
+  if (!photos.length) return;
+  node.innerHTML = photos.map(photo => `
+    <figure class="moment">
+      <button type="button" data-photo-button data-caption="${escapeHtml(photo.title)}" aria-label="Agrandir : ${escapeHtml(photo.title)}">
+        <img src="${escapeUrl(photo.imageUrl)}" alt="${escapeHtml(photo.alt || photo.title)}" loading="lazy" width="480" height="640" />
+        <span class="moment__zoom" aria-hidden="true">+</span>
+      </button>
+      <figcaption>${escapeHtml(photo.title)}</figcaption>
+    </figure>
+  `).join('');
 };
 
 const hydrateMenuDom = (menu: RuntimeMenu) => {
@@ -407,11 +299,11 @@ const hydrateEditorialContent = (content: EditorialContent) => {
   hydrateMenuDom(content.menu);
   renderSuggestions(content.suggestions);
   renderEvents(content.events);
-  bindEventToggles();
   renderGallery(content.gallery);
 };
 
 export const initContentRuntime = async (apiRoot: string) => {
+  renderEvents(currentEvents);
   const cachedContent = readCachedEditorialContent();
   if (cachedContent) {
     hydrateEditorialContent(cachedContent);

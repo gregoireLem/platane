@@ -3,12 +3,20 @@ import { ClientRouter } from 'astro:transitions';
 import ScrollEffects from '../components/ScrollEffects.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import '../styles/global.css';
+import publicStyles from '../styles/public.css?url';
+import adminStyles from '../styles/global.css?url';
+import shellStyles from '../styles/shell.css?url';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
+import '@fontsource/manrope/latin-400.css';
+import '@fontsource/manrope/latin-600.css';
 
 const { title, description } = Astro.props as {
   title?: string;
   description?: string;
 };
+const isAdmin = Astro.url.pathname.startsWith('/admin');
 ---
 
 <!doctype html>
@@ -17,16 +25,16 @@ const { title, description } = Astro.props as {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffefd2" />
+    <meta property="og:title" content={title ? `${title} | Au Platane` : 'Au Platane'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://auplatane.com/images/optimized/terrasse-1280.webp" />
     <title>{title ? `${title} | Au Platane` : 'Au Platane'}</title>
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/favicon-512.png" />
     <link rel="apple-touch-icon" href="/favicon-512.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href={isAdmin ? adminStyles : publicStyles} />
+    <link rel="stylesheet" href={shellStyles} />
     <script is:inline>
       if ('scrollRestoration' in history) {
         history.scrollRestoration = 'manual';
@@ -43,14 +51,15 @@ const { title, description } = Astro.props as {
     </script>
     <ClientRouter />
   </head>
-  <body>
+  <body class={isAdmin ? 'admin-site' : 'public-site'}>
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
     <div class="page-shell">
       <SiteHeader />
-      <main>
+      <main id="main-content">
         <slot />
       </main>
       <SiteFooter />
     </div>
-    <ScrollEffects />
+    {isAdmin && <ScrollEffects />}
   </body>
 </html>

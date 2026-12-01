@@ -16,132 +16,81 @@ export type MenuSection = {
 };
 
 export const weeklyMenu = {
-  title: 'La cuisine du Platane',
-  period: 'L’ardoise du moment',
-  updatedAt: '18 mai 2026',
-  intro:
-    'Une carte à l’ardoise, simple, locale et faite sur place à partir de produits frais, pensée au rythme des arrivages et du territoire.',
-  weeklyMenu: {
-    label: 'Carte à l’ardoise',
-    price: '',
-    description: 'Les propositions changent régulièrement selon les arrivages.',
-    supplementPrice: '',
-    supplementDescription: ''
+  "title": "La carte du moment",
+  "period": "Cuisine de saison",
+  "updatedAt": "1er décembre 2026",
+  "intro": "Une cuisine simple, locale et faite sur place à partir de produits frais, pensée au rythme des arrivages et du territoire.",
+  "weeklyMenu": {
+    "label": "La carte du moment",
+    "price": "",
+    "description": "Les propositions changent régulièrement selon les arrivages.",
+    "supplementPrice": "",
+    "supplementDescription": ""
   },
-  formulas: [] as MenuFormula[],
-  sections: [
+  "formulas": [],
+  "sections": [
     {
-      title: 'Entrées',
-      items: [
+      "title": "Entrées",
+      "items": [
         {
-          name: 'Œuf fermier mayonnaise & pickles maison'
+          "name": "Le potage Dubarry revisité",
+          "price": "8 €",
+          "description": ""
         },
         {
-          name: 'Gaspacho de tomates anciennes, basilic & huile verte'
+          "name": "Poireau rôti, sauce raifort et bleu d’Auvergne",
+          "price": "8 €",
+          "description": ""
         },
         {
-          name: 'Œuf parfait, escargots snackés des "frères Royé", champignons et émulsion ail-persil'
-        },
-        {
-          name: 'Croquette de bœuf bourguignonne',
-          description:
-            'Bœuf mijoté longuement, pané et croustillant, servi avec sauce blanche aux herbes'
+          "name": "La terrine aux deux truites",
+          "price": "9 €",
+          "description": ""
         }
       ]
     },
     {
-      title: 'Plats',
-      items: [
+      "title": "Plats",
+      "items": [
         {
-          name: 'Le Burger du Platane',
-          description:
-            'Steak haché, tomme de vache, ketchup de carottes, oignons confits & pain artisanal du chef'
+          "name": "Le cordon bleu à l’Ossau-Iraty",
+          "price": "19 €",
+          "description": "Poulet fermier des Volailles du Velay, purée maison, légumes glacés du moment, sauce au parmesan et salade."
         },
         {
-          name: 'Burger des Bois',
-          description:
-            'Champignons MYCA Ardèche rôtis, garniture de saison, tomme de vache, ketchup de carottes & pain artisanal du chef'
+          "name": "Le Végé",
+          "price": "17 €",
+          "description": "Butternut braisé au four, polenta de sarrasin et chou-fleur en tempura."
         },
         {
-          name: 'Tartare de truite',
-          description: 'Truite fraîche d’Ardèche, herbes, condiments & fraîcheur du moment'
-        },
-        {
-          name: 'Salade de chèvre chaud',
-          description:
-            'Chèvre croustillant de « Le Piqueberle », miel, noix torréfiées, crudités de saison & vinaigrette aux herbes'
-        },
-        {
-          name: 'Bœuf mijoté au vin rouge',
-          description:
-            'Bœuf mijoté au vin rouge, cuisson lente, légumes et purée de saison'
+          "name": "Le bourguignon croustillant",
+          "price": "21 €",
+          "description": "Cromesquis de bœuf, purée maison, légumes glacés du moment et jus réduit."
         }
       ]
     },
     {
-      title: 'Desserts',
-      items: [
+      "title": "Desserts",
+      "items": [
         {
-          name: 'Faisselle & crème de marrons d’Ardèche'
+          "name": "Dessert du moment",
+          "price": "",
+          "description": ""
         },
         {
-          name: 'Pavlova aux fruits rouges'
+          "name": "Espuma chocolat-café",
+          "price": "6 €",
+          "description": ""
         },
         {
-          name: 'Moelleux à la châtaigne'
-        },
-        {
-          name: 'Glaces & sorbets artisanaux'
-        }
-      ]
-    },
-    {
-      title: 'À partager',
-      items: [
-        {
-          name: 'Les frites du bistrot'
-        },
-        {
-          name: 'Cromesquis de chèvre « Le Piqueberle »'
-        },
-        {
-          name: 'Planche des salaisons'
-        },
-        {
-          name: 'Planche fromages des fermes voisines'
-        },
-        {
-          name: 'Planche du pays',
-          description: 'Salaisons, fromages des fermes voisines & terroir'
-        },
-        {
-          name: 'Camembert rôti'
-        },
-        {
-          name: 'Feta rôtie, poivron confit & sauce tomate'
-        },
-        {
-          name: 'À tartiner du moment'
-        }
-      ]
-    },
-    {
-      title: 'Les douceurs de l’après-midi',
-      items: [
-        {
-          name: 'Gâteau maison du moment'
-        },
-        {
-          name: 'Cookie du comptoir'
-        },
-        {
-          name: 'Glaces & sorbets artisanaux'
+          "name": "Brioche perdue aux zestes d’orange",
+          "price": "8 €",
+          "description": "Glace vanille et chantilly."
         }
       ]
     }
-  ] satisfies MenuSection[],
-  notes: [
-    'La carte fonctionne comme une ardoise : courte, vivante et amenée à évoluer régulièrement selon les arrivages, les producteurs et les envies du moment.',
-    'Pour connaître les plats et formules disponibles aujourd’hui, appelez-nous : l’ardoise peut changer d’un service à l’autre.'
+  ],
+  "notes": [
+    "Nos légumes sont bio et proviennent des Frères Royé."
   ]
 } as const;

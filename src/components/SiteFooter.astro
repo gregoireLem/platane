@@ -2,33 +2,20 @@
 import Icon from './Icon.astro';
 import { site } from '../data/site';
 ---
-
-<footer class="site-footer">
-  <div class="site-footer__inner">
-    <div class="site-footer__brand">
-      <img class="site-footer__logo" src="/brand/logo-vertical-light.jpg" alt="Au Platane" />
-      <p class="site-footer__label">{site.label}</p>
-      <ul class="site-footer__hours">
-        {site.openingHours.map((item) => (
-          <li>{item.day} — {item.hours}{'note' in item && <small class="hours-note">{item.note}</small>}</li>
-        ))}
-      </ul>
-      <p class="site-footer__hours"><strong>Horaires de service</strong><br />{site.serviceHours}</p>
+<footer class="bistro-footer">
+  <div class="bistro-footer__inner">
+    <a href="/" class="bistro-footer__brand" aria-label="Au Platane — accueil">
+      <img src="/brand/signature.webp" alt="Au Platane" width="500" height="723" loading="lazy" />
+    </a>
+    <div class="bistro-footer__invitation">
+      <p>Un café, un repas,<br />et le plaisir de se retrouver.</p>
+      <span>Elisa & Flo · Montréal, Ardèche</span>
     </div>
-
-    <div class="site-footer__links">
-      <a href={`mailto:${site.email}`}>
-        <Icon name="envelope" />
-        {site.email}
-      </a>
-      <a class="site-footer__instagram" href={site.instagramUrl} target="_blank" rel="noreferrer">
-        <Icon name="instagram" />
-        Instagram
-      </a>
-      <a href={`tel:${site.phoneRaw}`}>
-        <Icon name="phone" />
-        {site.phoneDisplay}
-      </a>
+    <div class="bistro-footer__links">
+      <a href={`tel:${site.phoneRaw}`}><Icon name="phone" />{site.phoneDisplay}</a>
+      <a href={`mailto:${site.email}`}><Icon name="envelope" />{site.email}</a>
+      <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer"><Icon name="instagram" />@auplatane_ardeche</a>
     </div>
   </div>
+  <div class="bistro-footer__bottom"><span>Au Platane · Restaurant, bar & salon de thé</span><a href="/#contact">87 route de Largentière · 07110 Montréal</a></div>
 </footer>
