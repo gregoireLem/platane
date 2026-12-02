@@ -278,7 +278,7 @@ em { font-weight: 500; }
   .welcome__copy .button { padding: 12px 16px; font-size: .8125rem; }
   .welcome__signature { display: none; }
   .welcome__photos { width: 100%; padding: 0 24px 18px 0; }
-  .welcome__main-photo > img { height: 360px; border-radius: 100px 100px 3px 3px; object-position: center 64%; }
+  .welcome__main-photo > img { height: 360px; border-radius: 100px 100px 3px 3px; object-position: center 52%; }
   .welcome__little-photo { width: 32%; right: 4px; }
   .welcome__stamp { left: auto; right: 14px; top: 0; }
   .welcome__main-photo > figcaption { font-size: 1.2rem; padding: 22px 14px 14px; }
